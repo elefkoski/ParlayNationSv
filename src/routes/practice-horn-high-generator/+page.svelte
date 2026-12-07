@@ -50,7 +50,7 @@
 				description="Practice learning Craps by practicing with the Horn High Generator. First pick an amount, pick a bet, pick a roll then figure out the payment."
 				listPara=""
 				listItems={[]}
-				downloadUrl="src/pdf/horn-high-generator.pdf"
+				downloadUrl="/pdf/horn-high-generator.pdf"
 			/>
 		</div>
 		<PracticeThumbnailCarousel />

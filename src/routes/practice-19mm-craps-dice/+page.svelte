@@ -52,7 +52,7 @@
 				description="Practice playing Craps with 19mm foldable Craps dice. These dice are the same size as real casino dice - 19mm. Use heavy stock paper to make even sturdier folded Craps dice."
 				listPara=""
 				listItems={[]}
-				downloadUrl="src/pdf/19mm-foldable-craps-dice.pdf"
+				downloadUrl="/pdf/19mm-foldable-craps-dice.pdf"
 			/>
 		</div>
 		<PracticeThumbnailCarousel />

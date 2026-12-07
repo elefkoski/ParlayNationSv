@@ -206,7 +206,7 @@
 		</ContentHeaderOne>
 		<div class="lg:hidden">
 			<Divider />
-			<div class="m-auto md:max-w-md">
+			<div class="w-full">
 				<ContentMenuBox {pageLinks} />
 			</div>
 		</div>

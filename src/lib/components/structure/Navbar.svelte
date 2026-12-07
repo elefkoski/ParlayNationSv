@@ -11,10 +11,10 @@
 
 	let current_user: any = null;
 	$: current_user = $user;
-	let profilePicture: string = 'https://picsum.photos/100';
+	let profilePicture: string = '/images/assets/default-avatar.svg';
 
 	$: {
-		profilePicture = current_user?.photoURL || 'https://picsum.photos/100';
+		profilePicture = current_user?.photoURL || '/images/assets/default-avatar.svg';
 		console.log('isFirebaseUser:', $isFirebaseUser);
 	}
 
@@ -112,11 +112,17 @@
 							<ul class="menu menu-horizontal px-1 sign-in">
 								{#if $isFirebaseUser}
 									<li>
-										<img
-											src={profilePicture}
-											alt="User Avatar"
-											class="user-avatar w-10 h-10 rounded-full object-cover p-0"
-										/>
+										<a href="/profile" data-track="nav-avatar-profile" class="p-0">
+											<img
+												src={profilePicture}
+												alt="User Avatar"
+												class="user-avatar w-10 h-10 rounded-full object-cover p-0"
+												on:error={() => {
+													if (profilePicture !== '/images/assets/default-avatar.svg')
+														profilePicture = '/images/assets/default-avatar.svg';
+												}}
+											/>
+										</a>
 									</li>
 									<li>
 										<details>

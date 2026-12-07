@@ -38,7 +38,7 @@
 				description=""
 				listPara=""
 				listItems={[]}
-				downloadUrl="src/pdf/____.pdf"
+				downloadUrl="/pdf/____.pdf"
 			/>
 		</div>
 		<PracticeThumbnailCarousel />

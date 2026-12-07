@@ -53,7 +53,7 @@
 				description="Practice playing Craps with 36 grey cut-out Craps cards. 36 Craps cards show you every combination of the dice so you can play or practice Craps with cards. This grey set was created so the color wouldn't show through the back after printing on light-weight paper stock but heavy stock paper is recommended."
 				listPara=""
 				listItems={[]}
-				downloadUrl="src/pdf/grey-craps-cards.pdf"
+				downloadUrl="/pdf/grey-craps-cards.pdf"
 			/>
 		</div>
 		<PracticeThumbnailCarousel />

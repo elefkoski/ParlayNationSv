@@ -185,42 +185,51 @@ export async function toggleBookmarkHandler(pageData: {
 	imageUrl?: string; // Optional fields
 }): Promise<boolean> {
 	try {
-		const cachedBookmarks = getUserDataFromLocal<Bookmark[]>('savedBookmarks');
+		const cachedBookmarks = getUserDataFromLocal<Bookmark[]>('savedBookmarks') || [];
 		let isBookmarked = false;
 
 		// Check for existing bookmark
-		const existingBookmark = cachedBookmarks?.find(
+		const existingBookmark = cachedBookmarks.find(
 			(savedBookmark: any) => savedBookmark.pageUrl === pageData.pageUrl
 		);
 
+		const currentUser = get(user);
+		const firebaseUid = currentUser && currentUser.id !== 'guest' ? currentUser.id : null;
+
 		if (existingBookmark) {
 			// Remove bookmark
-			const updatedBookmarks = (cachedBookmarks || []).filter(
+			const updatedBookmarks = cachedBookmarks.filter(
 				(savedBookmark: any) => savedBookmark.pageUrl !== pageData.pageUrl
 			);
 			setUserDataToLocalStorage('savedBookmarks', updatedBookmarks);
-			//updateSavedBookmarkQueue('remove', pageData);
-		} else {
-			// Fetch description and imageUrl dynamically if missing
-			const description = pageData.description;
-			const imageUrl = pageData.imageUrl;
+			savedBookmarks.set(updatedBookmarks);
 
+			// Remove it from Firebase too, so it stays gone on the next fetch
+			if (firebaseUid) {
+				const docId = (existingBookmark as any).id ?? existingBookmark.bookmarkId;
+				await deleteDoc(doc(db, `users/${firebaseUid}/savedBookmarks/${docId}`));
+			}
+		} else {
 			// Add bookmark with all fields populated
 			const newBookmark = {
 				...pageData,
 				bookmarkId: generateBookmarkId(pageData.title),
-				description: description || 'Image Description Not Available',
-				imageUrl: imageUrl || 'Image URL Not Available'
+				description: pageData.description || 'Image Description Not Available',
+				imageUrl: pageData.imageUrl || 'Image URL Not Available'
 			};
 
-			if (cachedBookmarks) {
-				cachedBookmarks.push(newBookmark);
-			} else {
-				setUserDataToLocalStorage('savedBookmarks', [newBookmark]);
+			const updatedBookmarks = [...cachedBookmarks, newBookmark];
+			setUserDataToLocalStorage('savedBookmarks', updatedBookmarks);
+			savedBookmarks.set(updatedBookmarks);
+
+			// Save it to Firebase right away, so the profile page fetch finds it
+			if (firebaseUid) {
+				await setDoc(
+					doc(db, `users/${firebaseUid}/savedBookmarks/${newBookmark.bookmarkId}`),
+					newBookmark
+				);
 			}
 
-			setUserDataToLocalStorage('savedBookmarks', cachedBookmarks);
-			//updateSavedBookmarkQueue('add', newBookmark);
 			isBookmarked = true;
 		}
 

@@ -172,7 +172,7 @@
 	</script>
 </svelte:head>
 
-<main id="parentElement" class="home-page-text">
+<main id="parentElement" class="home-page-text w-full">
 	<section
 		aria-label="Main Hero"
 		class="container mx-auto px-4 py-12 mt-20 bg-cover bg-center"

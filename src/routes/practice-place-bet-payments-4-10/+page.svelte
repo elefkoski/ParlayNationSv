@@ -52,7 +52,7 @@
 				description="40 cut-out cards meant to practice payments for Place Bets when the Point is 4 or 10. Bets range from $5 up to $4,925. You can cover the answer with your thumb, fold it over, or cut it off."
 				listPara="The cards are broken into two difficulties:"
 				listItems={['20 Easy', '20 Medium']}
-				downloadUrl="src/pdf/place-bet-payments-4-10.pdf"
+				downloadUrl="/pdf/place-bet-payments-4-10.pdf"
 			/>
 		</div>
 		<PracticeThumbnailCarousel />

@@ -2,7 +2,7 @@
 	console.log('Content-h1 component loading');
 
 	import Popup from '../Popup.svelte';
-	import { user } from '$lib/utils/userData';
+	import { user, isFirebaseUser } from '$lib/utils/userData';
 	import { isPageBookmarked, toggleBookmarkHandler } from '$lib/utils/userDataOperations';
 
 	export let sectionTitle: string = 'Section Title';
@@ -17,7 +17,7 @@
 	$: bookmarked = isPageBookmarked(pageData.pageUrl);
 
 	async function handleToggleBookmark() {
-		if (!current_user?.id) {
+		if (!$isFirebaseUser) {
 			showPopup = true;
 			setTimeout(() => (showPopup = false), 3000);
 			return;
@@ -53,7 +53,7 @@
 					>
 				</button>
 				{#if showPopup}
-					<Popup message="You must be signed in to bookmark a page." />
+					<Popup message="Please Sign In/Up to Bookmark a page." />
 				{/if}
 			{:else}
 				<p class="text-sm bookmark pt-1 mr-1">Remove bookmark</p>

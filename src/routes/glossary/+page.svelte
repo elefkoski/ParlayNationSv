@@ -111,7 +111,7 @@
 		},
 		{
 			word: 'C and E',
-			definition: 'A one-roll bet that the next roll will be any craps (2, 3, 12) or 11.'
+			definition: 'A one-roll bet that the next roll will be Any Craps (2, 3, 12) or 11.'
 		},
 		{
 			word: 'Change Only',
@@ -777,7 +777,7 @@
 			  "item": {
 				"@type": "DefinedTerm",
 				"name": "C and E",
-				"description": "A one-roll bet that the next roll will be any craps (2, 3, 12) or 11."
+				"description": "A one-roll bet that the next roll will be Any Craps (2, 3, 12) or 11."
 			  }
 			},
 			{

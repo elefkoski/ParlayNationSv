@@ -7,6 +7,7 @@ import {
 	getAuth,
 	GoogleAuthProvider,
 	FacebookAuthProvider,
+	OAuthProvider,
 	signInWithPopup,
 	createUserWithEmailAndPassword,
 	signInWithEmailAndPassword
@@ -100,6 +101,17 @@ export const facebookSignIn = async () => {
 	} catch (error) {
 		console.error('Error during Facebook sign-in:', error);
 		throw new Error('Error during Facebook sign-in.');
+	}
+};
+
+export const appleSignIn = async () => {
+	const provider = new OAuthProvider('apple.com');
+	try {
+		const result = await signInWithPopup(auth, provider);
+		return result.user;
+	} catch (error) {
+		console.error('Error during Apple sign-in:', error);
+		throw new Error('Error during Apple sign-in.');
 	}
 };
 

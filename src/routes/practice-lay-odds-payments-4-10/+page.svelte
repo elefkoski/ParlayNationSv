@@ -52,7 +52,7 @@
 				description="40 cut-out cards meant to practice payments for Lay Odds when the Point is 4 or 10. Bets range from $2 up to $4,952. You can cover the answer with your thumb, fold it over, or cut it off."
 				listPara="The cards are broken into two difficulties:"
 				listItems={['20 Easy', '20 Medium']}
-				downloadUrl="src/pdf/lay-odds-payments-4-10.pdf"
+				downloadUrl="/pdf/lay-odds-payments-4-10.pdf"
 			/>
 		</div>
 		<PracticeThumbnailCarousel />

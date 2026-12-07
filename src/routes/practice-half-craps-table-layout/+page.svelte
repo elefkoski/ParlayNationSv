@@ -49,7 +49,7 @@
 				description="Practice learning Craps by studying the Craps table layout then test yourself using the half empty Craps table layout. This half version is meant to be easier to read and write on. If you would like to view the entire Craps table layout visit Full Craps Table Layout."
 				listPara=""
 				listItems={[]}
-				downloadUrl="src/pdf/half-craps-table-layout.pdf"
+				downloadUrl="/pdf/half-craps-table-layout.pdf"
 			/>
 		</div>
 		<PracticeThumbnailCarousel />

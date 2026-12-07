@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { theme } from '$lib/stores/theme';
 	import ThemeSlider from '../ThemeSlider.svelte';
+	import { afterNavigate } from '$app/navigation';
 
 	let isOpen = false;
 
@@ -534,6 +535,10 @@
 	function toggleDrawer() {
 		isOpen = !isOpen;
 	}
+
+	afterNavigate(() => {
+		isOpen = false;
+	});
 </script>
 
 <div>

@@ -4,6 +4,7 @@
 	// Apply theme to document
 	$: if (typeof document !== 'undefined') {
 		document.documentElement.setAttribute('data-theme', $theme);
+		document.documentElement.classList.toggle('dark', $theme === 'dark');
 	}
 </script>
 

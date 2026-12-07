@@ -57,7 +57,7 @@
 				description="Practice playing Craps by printing two 60mm foldable Craps dice. These dice are more than triple the size of a real die (19mm). Use heavy stock paper to make even sturdier folded Craps dice."
 				listPara=""
 				listItems={[]}
-				downloadUrl="src/pdf/60mm-foldable-craps-dice.pdf"
+				downloadUrl="/pdf/60mm-foldable-craps-dice.pdf"
 			/>
 		</div>
 		<PracticeThumbnailCarousel />

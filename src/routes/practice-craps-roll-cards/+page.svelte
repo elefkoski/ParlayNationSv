@@ -50,7 +50,7 @@
 				description="Practice determining what is a roll and what is not a roll using the Roll Cards. There are 14 images of dice landing in different positions. Some are considered a roll and some are considered a no roll. What is considered a roll differs between each casino, boxperson, and dealer. What one person or casino may call a roll may not be what another casino or person calls a roll."
 				listPara=""
 				listItems={[]}
-				downloadUrl="src/pdf/craps-roll-cards.pdf"
+				downloadUrl="/pdf/craps-roll-cards.pdf"
 			/>
 		</div>
 		<PracticeThumbnailCarousel />

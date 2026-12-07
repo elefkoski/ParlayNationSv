@@ -54,7 +54,7 @@
 				description="60 cut-out cards meant to practice payments for Lay Odds when the Point is 5 or 9. Bets range from $3 up to $7,434. You can cover the answer with your thumb, fold it over, or cut it off."
 				listPara="The cards are broken into three difficulties:"
 				listItems={['20 Easy', '20 Medium', '20 Hard']}
-				downloadUrl="src/pdf/lay-odds-payments-5-9.pdf"
+				downloadUrl="/pdf/lay-odds-payments-5-9.pdf"
 			/>
 		</div>
 		<PracticeThumbnailCarousel />

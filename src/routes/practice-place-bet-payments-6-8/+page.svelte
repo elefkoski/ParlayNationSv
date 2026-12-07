@@ -54,7 +54,7 @@
 				description="60 cut-out cards meant to practice payments for Place Bets when the Point is 6 or 8. Bets range from $5 up to $1,344. You can cover the answer with your thumb, fold it over, or cut it off."
 				listPara="The cards are broken into three difficulties:"
 				listItems={['20 Easy', '20 Medium', '20 Hard']}
-				downloadUrl="src/pdf/place-bet-payments-6-8.pdf"
+				downloadUrl="/pdf/place-bet-payments-6-8.pdf"
 			/>
 		</div>
 		<PracticeThumbnailCarousel />

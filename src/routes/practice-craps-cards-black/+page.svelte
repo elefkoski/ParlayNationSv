@@ -53,7 +53,7 @@
 				description="Practice playing Craps with 36 cut-out Craps cards. 36 Craps cards show you every combination of the dice so you can play or practice Craps with cards. Heavy stock paper is recommended in order for the ink not to show through the back. Or you can print the Grey Craps Cards so the ink will not show through the back."
 				listPara=""
 				listItems={[]}
-				downloadUrl="src/pdf/black-craps-cards.pdf"
+				downloadUrl="/pdf/black-craps-cards.pdf"
 			/>
 		</div>
 		<PracticeThumbnailCarousel />

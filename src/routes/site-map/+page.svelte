@@ -124,6 +124,75 @@
 			]
 		}
 	];
+	let blogSections = [
+		{
+			title: 'Craps Blog',
+			links: ['Craps Blog Home'],
+			href: ['craps-blog']
+		},
+		{
+			title: 'Craps Info',
+			links: ['First Time Craps Player', 'Rank of Craps Bets', 'Craps Myths', 'Craps Supersitions'],
+			href: ['first-time-craps-player', 'rank-of-craps-bets', 'craps-myths', 'craps-superstitions']
+		},
+		{
+			title: 'Better Player',
+			links: [
+				'Better Craps Shooter',
+				'Advantage of a Great Roll',
+				'Dealing with New Players',
+				'What Not To Do'
+			],
+			href: [
+				'better-craps-shooter',
+				'a-great-craps-roll',
+				'dealing-with-new-craps-players',
+				'not-to-do-at-craps-table'
+			]
+		},
+		{
+			title: 'Improve Your Game',
+			links: ['Be an Efficient Player', 'Art of Verbal Betting', 'A Perfect Craps Bet'],
+			href: ['be-an-efficient-craps-player', 'art-of-verbal-betting', 'a-perfect-craps-bet']
+		},
+		{
+			title: 'Dealing with Dealers',
+			links: ['Tipping the Dealers', 'Win a Dispute', 'Dealer Pet Peeves'],
+			href: ['tipping-the-dealers', 'win-a-craps-dispute', 'craps-dealer-pet-peeves']
+		},
+		{
+			title: 'Money Management',
+			links: [
+				'Money Techniques',
+				'Managing Your Bankroll',
+				'Protecting Your Money',
+				'Choosing the Right Table',
+				'When to Leave the Table'
+			],
+			href: [
+				'craps-money-techniques',
+				'managing-your-craps-bankroll',
+				'protecting-your-money',
+				'right-craps-table',
+				'leaving-the-craps-table'
+			]
+		},
+		{
+			title: 'Craps Betting',
+			links: [
+				"Playing the Don'ts",
+				'Come VS Place Bets',
+				'Lure of Proposition Bets',
+				'Order of Operation'
+			],
+			href: [
+				'playing-the-donts',
+				'come-vs-place-bets',
+				'lure-of-craps-proposition-bets',
+				'craps-order-of-operation'
+			]
+		}
+	];
 	let sections2 = [
 		{
 			title: 'Practice Downloads',
@@ -283,40 +352,50 @@
 						{/each}
 					</ul>
 				{/each}
+				{#each sections3 as section (section.title)}
+					<h2 class="text-xl site-map-heading mt-4">{section.title}</h2>
+					<ul>
+						{#each section.links as link, index (link)}
+							<li class="ml-4 list-disc">
+								<a
+									data-track="site-map-{section.href[index]}"
+									href={section.href[index]}
+									class="underline">{link}</a
+								>
+							</li>
+						{/each}
+					</ul>
+				{/each}
 			</div>
-			<div class="flex flex-col">
-				<div>
-					{#each sections2 as section (section.title)}
-						<h2 class="text-xl site-map-heading mt-4">{section.title}</h2>
-						<ul>
-							{#each section.links as link, index (link)}
-								<li class="ml-4 list-disc">
-									<a
-										data-track="site-map-{section.href[index]}"
-										href={section.href[index]}
-										class="underline">{link}</a
-									>
-								</li>
-							{/each}
-						</ul>
-					{/each}
-				</div>
-				<div>
-					{#each sections3 as section (section.title)}
-						<h2 class="text-xl site-map-heading mt-4">{section.title}</h2>
-						<ul>
-							{#each section.links as link, index (link)}
-								<li class="ml-4 list-disc">
-									<a
-										data-track="site-map-{section.href[index]}"
-										href={section.href[index]}
-										class="underline">{link}</a
-									>
-								</li>
-							{/each}
-						</ul>
-					{/each}
-				</div>
+			<div>
+				{#each blogSections as section (section.title)}
+					<h2 class="text-xl site-map-heading mt-4">{section.title}</h2>
+					<ul>
+						{#each section.links as link, index (link)}
+							<li class="ml-4 list-disc">
+								<a
+									data-track="site-map-{section.href[index]}"
+									href={section.href[index]}
+									class="underline">{link}</a
+								>
+							</li>
+						{/each}
+					</ul>
+				{/each}
+				{#each sections2 as section (section.title)}
+					<h2 class="text-xl site-map-heading mt-4">{section.title}</h2>
+					<ul>
+						{#each section.links as link, index (link)}
+							<li class="ml-4 list-disc">
+								<a
+									data-track="site-map-{section.href[index]}"
+									href={section.href[index]}
+									class="underline">{link}</a
+								>
+							</li>
+						{/each}
+					</ul>
+				{/each}
 			</div>
 		</div>
 	</main>

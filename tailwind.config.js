@@ -1,6 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 export default {
 	content: ['./src/**/*.{html,js,svelte,ts}'],
+	// dark: variants follow the site's own theme toggle (the .dark class kept
+	// on <html> alongside data-theme), not the visitor's OS setting
+	darkMode: 'class',
 	theme: {
 		extend: {
 			spacing: {

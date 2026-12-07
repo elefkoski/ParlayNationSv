@@ -5,8 +5,20 @@
 	import { deleteProfilePageBookmark, fetchUserBookmarks } from '$lib/utils/userDataOperations';
 	import SingleColumnLayout from '$lib/components/layouts/SingleColumnLayout.svelte';
 	import ProfileBookmarkCard from '$lib/components/profilePage/ProfileBookmarkCard.svelte';
+	import PracticeDownloadable from '$lib/components/practicePages/PracticeDownloadable.svelte';
 
 	let current_user: any = null;
+
+	let avatarFailed = false;
+	$: avatarSrc =
+		!avatarFailed && current_user?.photoURL
+			? current_user.photoURL
+			: '/images/assets/default-avatar.svg';
+
+	let carouselEl: HTMLDivElement;
+	function scrollCarousel(dir: number) {
+		carouselEl?.scrollBy({ left: dir * 544, behavior: 'smooth' });
+	}
 
 	$: current_user = $user;
 
@@ -28,6 +40,30 @@
 			console.error('Error deleting bookmark:', error);
 		}
 	}
+
+	const downloadables = [
+		{title: "Pass Line Odds - 6 & 8", description: "Practice three levels of difficulty with cut-out Pass Line Odds Payments on the 6 & 8.", imageUrlSm: "/images/practice/pdf-cover-pass-line-odds-6-8_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-pass-line-odds-6-8_960x1242.webp", pageUrl: "practice-pass-line-odds-payments-6-8", pdfUrl: "/pdf/pass-line-odds-6-8.pdf"},
+		{title: "Pass Line Odds - 5 & 9", description: "Practice three levels of difficulty with cut-out Pass Line Odds Payments on the 5 & 9.", imageUrlSm: "/images/practice/pdf-cover-pass-line-odds-5-9_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-pass-line-odds-5-9_960x1242.webp", pageUrl: "practice-pass-line-odds-payments-5-9", pdfUrl: "/pdf/pass-line-odds-5-9.pdf"},
+		{title: "Pass Line Odds - 4 & 10", description: "Practice two levels of difficulty with cut-out Pass Line Odds Payments on the 4 & 10.", imageUrlSm: "/images/practice/pdf-cover-pass-line-odds-4-10_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-pass-line-odds-4-10_960x1242.webp", pageUrl: "practice-pass-line-odds-payments-4-10", pdfUrl: "/pdf/pass-line-odds-4-10.pdf"},
+		{title: "Place Bet Payments - 6 & 8", description: "Practice three levels of difficulty with cut-out Place Bet Payments on the 6 & 8.", imageUrlSm: "/images/practice/pdf-cover-place-bets-6-8_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-place-bets-6-8_960x1242.webp", pageUrl: "practice-place-bet-payments-6-8", pdfUrl: "/pdf/place-bet-payments-6-8.pdf"},
+		{title: "Place Bet Payments - 5 & 9", description: "Practice three levels of difficulty with cut-out Place Bet Payments on the 5 & 9.", imageUrlSm: "/images/practice/pdf-cover-place-bets-5-9_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-place-bets-5-9_960x1242.webp", pageUrl: "practice-place-bet-payments-5-9", pdfUrl: "/pdf/place-bet-payments-5-9.pdf"},
+		{title: "Place Bet Payments - 4 & 10", description: "Practice two levels of difficulty with cut-out Place Bet Payments on the 4 & 10.", imageUrlSm: "/images/practice/pdf-cover-place-bets-4-10_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-place-bets-4-10_960x1242.webp", pageUrl: "practice-place-bet-payments-4-10", pdfUrl: "/pdf/place-bet-payments-4-10.pdf"},
+		{title: "Come Bet w/Odds Payments 6 & 8", description: "Practice three levels of difficulty with cut-out Come Bet w/Odds Payments on the 6 & 8.", imageUrlSm: "/images/practice/pdf-cover-come-bet-w-odds-6-8_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-come-bet-w-odds-6-8_960x1242.webp", pageUrl: "practice-come-bet-w-odds-payments-6-8", pdfUrl: "/pdf/come-bet-with-odds-6-8.pdf"},
+		{title: "Come Bet w/Odds Payments 5 & 9", description: "Practice three levels of difficulty with cut-out Come Bet w/Odds Payments on the 5 & 9.", imageUrlSm: "/images/practice/pdf-cover-come-bet-w-odds-5-9_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-come-bet-w-odds-5-9_960x1242.webp", pageUrl: "practice-come-bet-w-odds-payments-5-9", pdfUrl: "/pdf/come-bet-with-odds-5-9.pdf"},
+		{title: "Come Bet w/Odds Payments 4 & 10", description: "Practice two levels of difficulty with cut-out Come Bet w/Odds Payments on the 4 & 10.", imageUrlSm: "/images/practice/pdf-cover-come-bet-w-odds-4-10_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-come-bet-w-odds-4-10_960x1242.webp", pageUrl: "practice-come-bet-w-odds-payments-4-10", pdfUrl: "/pdf/come-bet-with-odds-4-10.pdf"},
+		{title: "Lay Odds Payments 6 & 8", description: "Practice three levels of difficulty with cut-out Lay Odds Payments on the 6 & 8.", imageUrlSm: "/images/practice/pdf-cover-lay-odds-6-8_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-lay-odds-6-8_960x1242.webp", pageUrl: "practice-lay-odds-payments-6-8", pdfUrl: "/pdf/lay-odds-payments-6-8.pdf"},
+		{title: "Lay Odds Payments 5 & 9", description: "Practice three levels of difficulty with cut-out Lay Odds Payments on the 5 & 9.", imageUrlSm: "/images/practice/pdf-cover-lay-odds-5-9_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-lay-odds-5-9_960x1242.webp", pageUrl: "practice-lay-odds-payments-5-9", pdfUrl: "/pdf/lay-odds-payments-5-9.pdf"},
+		{title: "Lay Odds Payments 4 & 10", description: "Practice two levels of difficulty with cut-out Lay Odds Payments on the 4 & 10.", imageUrlSm: "/images/practice/pdf-cover-lay-odds-4-10_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-lay-odds-4-10_960x1242.webp", pageUrl: "practice-lay-odds-payments-4-10", pdfUrl: "/pdf/lay-odds-payments-4-10.pdf"},
+		{title: "Craps Cards - Black", description: "36 Black Craps Cards show you every combination of the dice so you can play or practice Craps with cards.", imageUrlSm: "/images/practice/pdf-cover-black-dice-combinations_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-black-dice-combinations_960x1242.webp", pageUrl: "practice-craps-cards-black", pdfUrl: "/pdf/black-craps-cards.pdf"},
+		{title: "Craps Cards - Grey", description: "36 Grey Craps Cards show you every combination of the dice so you can play or practice Craps with cards.", imageUrlSm: "/images/practice/pdf-cover-grey-dice-combinations_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-grey-dice-combinations_960x1242.webp", pageUrl: "practice-craps-cards-grey", pdfUrl: "/pdf/grey-craps-cards.pdf"},
+		{title: "60mm Foldable Craps Dice", description: "Practice playing Craps by printing a couple 60mm foldable Craps dice.", imageUrlSm: "/images/practice/pdf-cover-60mm-foldable-craps-dice_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-60mm-foldable-craps-dice_960x1242.webp", pageUrl: "practice-60mm-craps-dice", pdfUrl: "/pdf/60mm-foldable-craps-dice.pdf"},
+		{title: "40mm Foldable Craps Dice", description: "Practice playing Craps with a pair of 40mm foldable Craps dice.", imageUrlSm: "/images/practice/pdf-cover-40mm-foldable-craps-dice_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-40mm-foldable-craps-dice_960x1242.webp", pageUrl: "practice-40mm-craps-dice", pdfUrl: "/pdf/40mm-foldable-craps-dice.pdf"},
+		{title: "19mm Foldable Craps Dice", description: "Practice playing Craps with six 19mm foldable Craps dice.", imageUrlSm: "/images/practice/pdf-cover-19mm-foldable-craps-dice_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-19mm-foldable-craps-dice_960x1242.webp", pageUrl: "practice-19mm-craps-dice", pdfUrl: "/pdf/19mm-foldable-craps-dice.pdf"},
+		{title: "Full Craps Table Layout", description: "Practice learning Craps by studying the Craps table layout.", imageUrlSm: "/images/practice/pdf-cover-craps-table-layout_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-craps-table-layout_960x1242.webp", pageUrl: "practice-full-craps-table-layout", pdfUrl: "/pdf/full-craps-table-layout.pdf"},
+		{title: "Half Craps Table Layout", description: "Practice learning Craps by studying half of the Craps table layout.", imageUrlSm: "/images/practice/pdf-cover-half-craps-table-layout_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-half-craps-table-layout_960x1242.webp", pageUrl: "practice-half-craps-table-layout", pdfUrl: "/pdf/half-craps-table-layout.pdf"},
+		{title: "Random Horn High Generator", description: "Practice Horn High Payments with this Random Horn High Generator.", imageUrlSm: "/images/practice/pdf-cover-hh-world-generator_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-hh-world-generator_960x1242.webp", pageUrl: "practice-horn-high-generator", pdfUrl: "/pdf/horn-high-generator.pdf"},
+		{title: "Craps Roll Cards", description: "Practice determining what is considered a roll or not a roll in craps.", imageUrlSm: "/images/practice/pdf-cover-craps-roll-cards_640x828.webp", imageUrlLg: "/images/practice/pdf-cover-craps-roll-cards_960x1242.webp", pageUrl: "practice-craps-roll-cards", pdfUrl: "/pdf/craps-roll-cards.pdf"},
+	];
 </script>
 
 <svelte:head>
@@ -49,19 +85,18 @@
 
 <SingleColumnLayout>
 	<body class="bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
-		<main class="bg-gray-100 dark:bg-gray-800">
+		<main class="bg-gray-100 dark:bg-gray-800 relative left-1/2 w-screen -translate-x-1/2">
 			<div class="container mx-auto py-8">
 				<div class="grid grid-cols-4 sm:grid-cols-12 gap-6 px-4">
 					<section aria-label="Left column basic profile info" class="col-span-4 sm:col-span-3">
 						<div class="bg-white dark:bg-gray-700 shadow rounded-lg p-6">
 							<div class="flex flex-col items-center">
-								{#if current_user && current_user.photoURL}
-									<img
-										alt="Your profile photo"
-										src={current_user.photoURL}
-										class="w-32 h-32 bg-gray-300 dark:bg-gray-500 rounded-full mb-4 shrink-0"
-									/>
-								{/if}
+								<img
+									alt="Your profile photo"
+									src={avatarSrc}
+									on:error={() => (avatarFailed = true)}
+									class="w-32 h-32 bg-gray-300 dark:bg-gray-500 rounded-full mb-4 object-cover shrink-0"
+								/>
 
 								<h1 class="text-xl font-bold text-gray-900 dark:text-gray-200">
 									{current_user?.displayName}
@@ -151,39 +186,48 @@
 							{/if}
 						</section>
 						<section
-							aria-label="Craps articles"
+							aria-label="Downloadables"
 							class="bg-white dark:bg-gray-700 shadow rounded-lg p-6"
 						>
-							<h2 class="text-xl font-bold mt-6 mb-4">From the Craps Blog</h2>
-							<div class="mb-6">
-								<p class="font-bold">
-									<a href="/rank-of-craps-bets" class="underline">Rank of Craps Bets</a>
-								</p>
-								<p class="mt-2">
-									Ranked for your advantage: Explore every Craps bet from Odds to Propositions,
-									mastering the game by understanding their house edges.
-								</p>
+							<div class="flex items-center justify-between mt-6 mb-4">
+								<h2 class="text-xl font-bold">Downloadables</h2>
+								<div class="flex gap-2">
+									<button
+										aria-label="Scroll downloadables left"
+										class="border border-gray-300 dark:border-gray-500 dark:hover:bg-gray-600 flex h-9 items-center justify-center rounded-full hover:bg-gray-100 w-9"
+										on:click={() => scrollCarousel(-1)}
+										type="button"
+									>
+										<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+									</button>
+									<button
+										aria-label="Scroll downloadables right"
+										class="border border-gray-300 dark:border-gray-500 dark:hover:bg-gray-600 flex h-9 items-center justify-center rounded-full hover:bg-gray-100 w-9"
+										on:click={() => scrollCarousel(1)}
+										type="button"
+									>
+										<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+									</button>
+								</div>
 							</div>
-							<div class="mb-6">
-								<p class="font-bold">
-									<a href="/first-time-craps-player" class="underline">First Time at the Craps Table</a>
-								</p>
-								<p class="mt-2">
-									New to Craps? Learn the essentials with our guide, featuring strategies to block
-									out the noise, utilize dealer advice, and gradually expand your gameplay
-									knowledge.
-								</p>
+							<div bind:this={carouselEl} class="flex gap-4 overflow-x-auto pb-4 snap-x">
+								{#each downloadables as item (item.title)}
+									<div class="w-64 shrink-0 snap-start">
+										<PracticeDownloadable
+											title={item.title}
+											description={item.description}
+											imageUrlSm={item.imageUrlSm}
+											imageUrlLg={item.imageUrlLg}
+											pageUrl={item.pageUrl}
+											pdfUrl={item.pdfUrl}
+										/>
+									</div>
+								{/each}
 							</div>
-							<div class="mb-6">
-								<p class="font-bold">
-									<a href="/craps-superstitions" class="underline">Craps Superstitions</a>
-								</p>
-								<p class="mt-2">
-									Discover the psychology of Craps superstitions: what to do when the dice get cold
-									or why a lucky charm can make all the difference. Perfect your play with practical
-									advice.
-								</p>
-							</div>
+							<p class="mt-2 text-sm">
+								Scroll sideways for the rest. The full set lives on the
+								<a href="/practice-craps" class="underline">Practice Craps</a> page.
+							</p>
 						</section>
 					</section>
 				</div>
