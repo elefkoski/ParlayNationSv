@@ -1,6 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { isFirebaseUser } from '$lib/utils/userData';
+	import { auth } from '$lib/utils/firebase';
 
 	// ============================================================
 	// EMAIL SERVICE: MailerLite's official embedded widgets feed
@@ -8,17 +9,16 @@
 	// itself, which a direct POST from this site cannot do.
 	// Guest form: data-form cPyy90, double opt-in ON. The confirm
 	// click lands on the guide download page (/guide-download).
-	// Member form: data-form GRlCqU, double opt-in OFF. Joining
-	// the member group triggers the welcome email with the guide.
-	// Both widgets are rendered so MailerLite can initialize
-	// them; sign-in state only changes which one is visible.
+	// Signed-in members do not use a form at all (Elvis's call,
+	// Dec 8): they get a direct download button for the PDF. The
+	// member form (GRlCqU) still exists in MailerLite but is not
+	// rendered here anymore. Only the guest widget is rendered.
 	// Still open: the returning-subscriber case is gated later by
 	// the site server through the MailerLite API, using
 	// ML_API_KEY and ML_GUIDE_GROUP_ID 206016393597945736.
 	// ============================================================
 	const ML_ACCOUNT = '2848229';
 	const GUEST_FORM = 'cPyy90';
-	const MEMBER_FORM = 'GRlCqU';
 
 	onMount(() => {
 		const w = window;
@@ -35,6 +35,26 @@
 		}
 		w.ml('account', ML_ACCOUNT);
 	});
+
+	// A signed-in member clicking the download button has already
+	// proven their email through their login, so the click itself
+	// is the opt-in: quietly add them to the MailerLite member
+	// list through the site endpoint. Fire and forget: this never
+	// blocks or delays the download, and errors are ignored.
+	async function subscribeMember() {
+		try {
+			const currentUser = auth.currentUser;
+			if (!currentUser) return;
+			const token = await currentUser.getIdToken();
+			await fetch('/api/guide-subscribe', {
+				method: 'POST',
+				headers: { Authorization: 'Bearer ' + token },
+				keepalive: true
+			});
+		} catch (e) {
+			// The download matters, not this call.
+		}
+	}
 </script>
 
 <section
@@ -50,25 +70,39 @@
 		/>
 		<div class="absolute inset-0 image-cover dark:opacity-20" />
 	</figure>
-	<p>
-		The whole game in one free guide: the bets, the payouts, and how a hand actually runs. Tell me
-		where to send it and it's yours. You're also on the list for new guides, downloadables, and
-		simulator updates, but only when there's something worth sending. No spam.
-	</p>
+	{#if $isFirebaseUser}
+		<p>
+			The whole game in one free guide: the bets, the payouts, and how a hand actually runs.
+			You're signed in, so there is no email dance: one click below and it's yours.
+		</p>
+	{:else}
+		<p>
+			The whole game in one free guide: the bets, the payouts, and how a hand actually runs. Tell me
+			where to send it and it's yours. You're also on the list for new guides, downloadables, and
+			simulator updates, but only when there's something worth sending. No spam.
+		</p>
+	{/if}
 
 	<div id="pn-ml" class="w-full pn-ml-form">
 		<div class={$isFirebaseUser ? 'hidden' : ''}>
 			<div class="ml-embedded" data-form={GUEST_FORM}></div>
 		</div>
 		<div class={$isFirebaseUser ? '' : 'hidden'}>
-			<div class="ml-embedded" data-form={MEMBER_FORM}></div>
+			<a
+				class="btn btn-neutral subscribe-btn w-full"
+				href="/pdf/how-to-play-craps-in-15-min.pdf"
+				target="_blank"
+				rel="noopener"
+				on:click={subscribeMember}
+			>
+				Download Your Free Guide
+			</a>
 		</div>
 	</div>
 
 	{#if $isFirebaseUser}
 		<p class="text-sm">
-			Signed in: use your account email in the form. No double opt-in for members; the guide comes
-			through the member welcome email.
+			Signed in: the guide opens in a new tab, ready to save or print. No email needed.
 		</p>
 	{:else}
 		<p class="text-sm">

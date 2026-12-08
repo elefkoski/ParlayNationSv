@@ -1,5 +1,6 @@
 <script>
 	import MoreLayout from '$lib/components/layouts/MoreCrapsLayout.svelte';
+	import { isFirebaseUser } from '$lib/utils/userData';
 
 	let title = 'Your Free Guide';
 	let description =
@@ -56,11 +57,19 @@
 <MoreLayout showContentMenuBox={false} showSubscribeBox={false}>
 	<main aria-label="Main content" class="p-6">
 		<div class="flex flex-col items-center text-center space-y-6 max-w-2xl mx-auto">
-			<h1 class="text-4xl font-bold">You're Confirmed!</h1>
-			<p class="text-lg">
-				Your email address is confirmed and you're on the Parlay Nation list. Here is your free
-				guide.
-			</p>
+			{#if $isFirebaseUser}
+				<h1 class="text-4xl font-bold">Here's Your Guide!</h1>
+				<p class="text-lg">
+					You're signed in, so there was no confirmation email to wait on. Here is your free
+					guide.
+				</p>
+			{:else}
+				<h1 class="text-4xl font-bold">You're Confirmed!</h1>
+				<p class="text-lg">
+					Your email address is confirmed and you're on the Parlay Nation list. Here is your free
+					guide.
+				</p>
+			{/if}
 			<figure class="max-w-xs md:max-w-sm relative">
 				<img
 					src="/images/home-page/htpc-cover_612x792.webp"
@@ -81,6 +90,7 @@
 				<a class="underline" href="/craps-simulator">Craps Simulator</a>
 				and run a few hands with it.
 			</p>
+			{#if !$isFirebaseUser}
 			<div class="border rounded-lg p-6 space-y-4 w-full">
 				<h2 class="text-2xl font-bold">Make It Yours: Create a Free Account</h2>
 				<p>The email list brings the updates. A free account is for the site itself:</p>
@@ -97,6 +107,7 @@
 					Already have an account? <a class="underline" href="/login">Sign in</a>.
 				</p>
 			</div>
+			{/if}
 			<p class="text-sm">
 				You're on the list for new guides, downloadables, and simulator updates, but only when
 				there's something worth sending. No spam. Unsubscribe anytime.
