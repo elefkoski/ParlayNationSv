@@ -5,6 +5,7 @@
 	import type { PageMenu } from '$lib/utils/types';
 	export let pageLinks: PageMenu[] = [];
 	export let showContentMenuBox: boolean = true;
+	export let showSubscribeBox: boolean = true;
 </script>
 
 <div class="w-full lg:w-[79%] flex flex-col">
@@ -18,8 +19,10 @@
 					<ContentMenuBox {pageLinks} />
 				</div>
 			{/if}
-			<!-- How To Play Craps Section -->
-			<Htpc />
+			{#if showSubscribeBox}
+				<!-- How To Play Craps Section -->
+				<Htpc />
+			{/if}
 		</div>
 	</div>
 	<Footer />

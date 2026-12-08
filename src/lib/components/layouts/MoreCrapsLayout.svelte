@@ -4,11 +4,12 @@
 	import LeftNavMoreMenu from '../structure/LeftNavMoreMenu.svelte';
 
 	export let showContentMenuBox;
+	export let showSubscribeBox = true;
 </script>
 
 <LeftNavStructure>
 	<LeftNavMoreMenu />
 </LeftNavStructure>
-<StructureRemaining {showContentMenuBox}>
+<StructureRemaining {showContentMenuBox} {showSubscribeBox}>
 	<slot />
 </StructureRemaining>

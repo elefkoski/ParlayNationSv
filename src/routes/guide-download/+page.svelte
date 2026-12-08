@@ -53,7 +53,7 @@
 	</script>
 </svelte:head>
 
-<MoreLayout showContentMenuBox={false}>
+<MoreLayout showContentMenuBox={false} showSubscribeBox={false}>
 	<main aria-label="Main content" class="p-6">
 		<div class="flex flex-col items-center text-center space-y-6 max-w-2xl mx-auto">
 			<h1 class="text-4xl font-bold">You're Confirmed!</h1>
@@ -81,6 +81,22 @@
 				<a class="underline" href="/craps-simulator">Craps Simulator</a>
 				and run a few hands with it.
 			</p>
+			<div class="border rounded-lg p-6 space-y-4 w-full">
+				<h2 class="text-2xl font-bold">Make It Yours: Create a Free Account</h2>
+				<p>The email list brings the updates. A free account is for the site itself:</p>
+				<ul class="list-disc text-left max-w-md mx-auto space-y-2">
+					<li>
+						Bookmark any lesson or blog post and find it again on your profile page, on any
+						device.
+					</li>
+					<li>Your profile keeps your saved pages and every practice download in one place.</li>
+					<li>More member tools are in the works, and accounts get them first.</li>
+				</ul>
+				<a class="btn btn-outline btn-lg" href="/login?mode=signup">Create Your Free Account</a>
+				<p class="text-sm">
+					Already have an account? <a class="underline" href="/login">Sign in</a>.
+				</p>
+			</div>
 			<p class="text-sm">
 				You're on the list for new guides, downloadables, and simulator updates, but only when
 				there's something worth sending. No spam. Unsubscribe anytime.

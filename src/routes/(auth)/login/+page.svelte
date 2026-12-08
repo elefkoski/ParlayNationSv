@@ -30,6 +30,9 @@
 	let agreeToTerms = true;
 	let showPassword = false;
 	let isLoginMode = true;
+	if (get(page).url.searchParams.get('mode') === 'signup') {
+		isLoginMode = false;
+	}
 
 	function setRedirectPath() {
 		const currentPath = get(page).url.pathname;
