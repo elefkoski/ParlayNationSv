@@ -18,6 +18,7 @@
 	import { writable } from 'svelte/store';
 	import { get } from 'svelte/store';
 	import { page } from '$app/stores';
+	import { onMount } from 'svelte';
 
 	const authInstance = getAuth();
 	const errorMessage = writable<string>('');
@@ -33,6 +34,22 @@
 	if (get(page).url.searchParams.get('mode') === 'signup') {
 		isLoginMode = false;
 	}
+
+	// If this visitor asked for the guide as a guest, the email they
+	// typed is saved in their own browser; prefill it here so they do
+	// not have to type it again to sign up or sign in.
+	onMount(() => {
+		try {
+			if (!email) {
+				const savedEmail = localStorage.getItem('pnGuideEmail');
+				if (savedEmail) {
+					email = savedEmail;
+				}
+			}
+		} catch (e) {
+			// Prefill is a nicety, never a blocker.
+		}
+	});
 
 	function setRedirectPath() {
 		const currentPath = get(page).url.pathname;
@@ -58,7 +75,9 @@
 			setRedirectPath(); // Set redirect path before login
 			const firebaseUser = await authCallback();
 			if (firebaseUser) {
-				const redirectPath = localStorage.getItem('redirectAfterLogin') || '/';
+				const storedPath = localStorage.getItem('redirectAfterLogin');
+				const redirectPath =
+					storedPath && storedPath !== '/guide-download' ? storedPath : '/profile';
 				localStorage.removeItem('redirectAfterLogin'); // Clear redirect after use
 				goto(redirectPath);
 			}

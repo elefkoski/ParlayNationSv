@@ -198,9 +198,8 @@
 			<p class="pb-4">
 				A self-service bet is a bet that is taken care of by the player, not the dealers. You gotta
 				keep an eye on your own bets and not forget to pick up your winnings. If you forget whether
-				a bet is yours, don't be afraid to ask the player next to you. Normally they will tell the
-				truth out of fear of being called out by the dealers if they lie. The self-service bets are
-				the Pass Line and Odds, the <Link text="Don't Pass" href="dont-pass" /> and its <Link
+				a bet is yours, don't be afraid to ask the player next to you. The self-service bets are the
+				Pass Line and Odds, the <Link text="Don't Pass" href="dont-pass" /> and its <Link
 					text="Lay Odds"
 					href="dont-pass-lay-odds"
 				/>, the <Link text="Come Bet" href="come-bet-basics" />, the <Link

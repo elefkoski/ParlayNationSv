@@ -34,6 +34,32 @@
 			document.head.appendChild(s);
 		}
 		w.ml('account', ML_ACCOUNT);
+
+		// The widget posts straight to MailerLite, so the site never
+		// sees the guest's email. Save it in the visitor's own browser
+		// at submit time so the login page can prefill it later. This
+		// only listens; it never touches the widget's own submit.
+		const pnMl = document.getElementById('pn-ml');
+		if (pnMl) {
+			pnMl.addEventListener(
+				'submit',
+				(event) => {
+					try {
+						const form = event.target;
+						const input =
+							form.querySelector('input[type="email"]') ||
+							form.querySelector('input[name="fields[email]"]');
+						const value = input ? input.value.trim() : '';
+						if (value.includes('@')) {
+							localStorage.setItem('pnGuideEmail', value);
+						}
+					} catch (e) {
+						// Saving the email is a nicety, never a blocker.
+					}
+				},
+				true
+			);
+		}
 	});
 
 	// A signed-in member clicking the download button has already
@@ -222,5 +248,24 @@
 		overflow: hidden !important;
 		line-height: 0 !important;
 		margin-bottom: 1rem !important;
+	}
+	/* The submit spinner rendered wider than the sidebar on submit
+	   (Elvis, Dec 8), so it is pinned to MailerLite's own intended
+	   size: a 20px box with an 11px ring inside it. */
+	:global(#pn-ml.pn-ml-form .ml-form-embedSubmitLoad) {
+		width: 20px !important;
+		height: 20px !important;
+		max-width: 20px !important;
+		margin: 0 auto !important;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-embedSubmitLoad:after) {
+		width: 11px !important;
+		height: 11px !important;
+		margin: 1px !important;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-embedSubmitLoad svg) {
+		width: 20px !important;
+		height: 20px !important;
+		max-width: 20px !important;
 	}
 </style>
