@@ -1,107 +1,40 @@
 <script>
-	import { user, isFirebaseUser } from '$lib/utils/userData';
+	import { onMount } from 'svelte';
+	import { isFirebaseUser } from '$lib/utils/userData';
 
 	// ============================================================
-	// EMAIL SERVICE: two MailerLite forms feed this box.
-	// GUEST_FORM_URL: the Guest Guide form, double opt-in ON.
-	// MEMBER_FORM_URL: the Member Guide form, double opt-in OFF,
-	// for signed-in users, whose login already verified their
-	// email. Both POST to MailerLite with the fields[email] name.
-	// Still open: the returning-subscriber case (already
-	// confirmed, logged out) is gated server-side later via the
-	// MailerLite API (needs ML_API_KEY in the site env; delivery
-	// group ML_GUIDE_GROUP_ID 206016393597945736). Until then a
-	// returning guest who resubmits just gets a fresh
-	// confirmation email, no harm done.
-	// NOTE, Dec 5: the two form endpoints are guarded by
-	// MailerLite's reCAPTCHA. A bare POST without their token is
-	// rejected server-side ("reCAPTCHA failed"), which a no-cors
-	// fetch cannot see. These endpoints only accept the box's
-	// posts if reCAPTCHA is turned OFF in each form's MailerLite
-	// settings; otherwise the box must switch to MailerLite's
-	// own embedded form widget, which passes the check itself.
+	// EMAIL SERVICE: MailerLite's official embedded widgets feed
+	// this box. Their widget passes MailerLite's reCAPTCHA check
+	// itself, which a direct POST from this site cannot do.
+	// Guest form: data-form cPyy90, double opt-in ON. The confirm
+	// click lands on the guide download page (/guide-download).
+	// Member form: data-form GRlCqU, double opt-in OFF. Joining
+	// the member group triggers the welcome email with the guide.
+	// Both widgets are rendered so MailerLite can initialize
+	// them; sign-in state only changes which one is visible.
+	// Still open: the returning-subscriber case is gated later by
+	// the site server through the MailerLite API, using
+	// ML_API_KEY and ML_GUIDE_GROUP_ID 206016393597945736.
 	// ============================================================
-	const GUEST_FORM_URL =
-		'https://assets.mailerlite.com/jsonp/2848229/forms/206013743151187914/subscribe';
-	const MEMBER_FORM_URL =
-		'https://assets.mailerlite.com/jsonp/2848229/forms/206014069558215782/subscribe';
+	const ML_ACCOUNT = '2848229';
+	const GUEST_FORM = 'cPyy90';
+	const MEMBER_FORM = 'GRlCqU';
 
-	const PDF_URL = '/pdf/how-to-play-craps-in-15-min.pdf';
-
-	let email = '';
-	let state = 'idle';
-	let note = '';
-	let signupKind = null;
-	let signupEmail = '';
-	let prefilled = false;
-
-	// Signed-in players get their account email filled in, so for
-	// them the button below is effectively one click.
-	$: if (!prefilled && $isFirebaseUser && $user && $user.email) {
-		email = $user.email;
-		prefilled = true;
-	}
-
-	// Once someone has signed up on this browser, show the right
-	// follow-up instead of the form on every page: members keep
-	// their download button, guests keep the check-your-inbox line.
-	if (typeof localStorage !== 'undefined') {
-		const saved = localStorage.getItem('pnGuideSignup');
-		if (saved === 'member' || saved === 'guest') signupKind = saved;
-		signupEmail = localStorage.getItem('pnGuideEmail') || '';
-	}
-
-	async function subscribe() {
-		const addr = email.trim();
-		if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr)) {
-			state = 'error';
-			note = "That email doesn't look right. Check it and try again.";
-			return;
+	onMount(() => {
+		const w = window;
+		w.ml =
+			w.ml ||
+			function () {
+				(w.ml.q = w.ml.q || []).push(arguments);
+			};
+		if (!document.querySelector('script[src="https://assets.mailerlite.com/js/universal.js"]')) {
+			const s = document.createElement('script');
+			s.async = true;
+			s.src = 'https://assets.mailerlite.com/js/universal.js';
+			document.head.appendChild(s);
 		}
-		// The instant path is only for the address the login itself
-		// verified. A signed-in user who types a different address
-		// goes down the guest path, because that address is not
-		// known to be theirs.
-		const memberPath =
-			$isFirebaseUser && $user && $user.email && addr.toLowerCase() === $user.email.toLowerCase();
-		const url = memberPath ? MEMBER_FORM_URL : GUEST_FORM_URL;
-		if (!url) {
-			state = 'error';
-			note = "This form isn't connected to an email service yet, so nothing was sent.";
-			return;
-		}
-		state = 'sending';
-		note = '';
-		try {
-			const body = new FormData();
-			body.append('email', addr);
-			body.append('fields[email]', addr);
-			await fetch(url, { method: 'POST', mode: 'no-cors', body });
-			signupKind = memberPath ? 'member' : 'guest';
-			signupEmail = addr;
-			localStorage.setItem('pnGuideSignup', signupKind);
-			localStorage.setItem('pnGuideEmail', addr);
-			state = 'idle';
-		} catch (e) {
-			state = 'error';
-			note = 'Something went wrong sending that. Try again in a minute.';
-		}
-	}
-
-	// For the typo case: clear the saved follow-up state and bring
-	// the form back so a different address can be entered.
-	function startOver() {
-		signupKind = null;
-		signupEmail = '';
-		email = '';
-		prefilled = false;
-		state = 'idle';
-		note = '';
-		if (typeof localStorage !== 'undefined') {
-			localStorage.removeItem('pnGuideSignup');
-			localStorage.removeItem('pnGuideEmail');
-		}
-	}
+		w.ml('account', ML_ACCOUNT);
+	});
 </script>
 
 <section
@@ -122,50 +55,138 @@
 		where to send it and it's yours. You're also on the list for new guides, downloadables, and
 		simulator updates, but only when there's something worth sending. No spam.
 	</p>
-	{#if signupKind === 'member'}
-		<p>
-			You're subscribed{#if signupEmail} as {signupEmail}{/if}. No confirmation needed, your login
-			already proved this email is yours. A copy is on its way to your inbox too.
-		</p>
-		<a class="btn btn-neutral subscribe-btn w-full" data-track="download-htpc" href={PDF_URL} download>
-			Download Your Free Guide
-		</a>
+
+	<div id="pn-ml" class="w-full pn-ml-form">
+		<div class={$isFirebaseUser ? 'hidden' : ''}>
+			<div class="ml-embedded" data-form={GUEST_FORM}></div>
+		</div>
+		<div class={$isFirebaseUser ? '' : 'hidden'}>
+			<div class="ml-embedded" data-form={MEMBER_FORM}></div>
+		</div>
+	</div>
+
+	{#if $isFirebaseUser}
 		<p class="text-sm">
-			<button type="button" class="link" on:click={startOver}>Use a different email</button>
-		</p>
-	{:else if signupKind === 'guest'}
-		<p>
-			Check your inbox. We just sent an email to {signupEmail || 'that address'}, and your guide
-			comes through it.
-		</p>
-		<p class="text-sm">
-			<button type="button" class="link" on:click={startOver}>Use a different email</button>
+			Signed in: use your account email in the form. No double opt-in for members; the guide comes
+			through the member welcome email.
 		</p>
 	{:else}
-		<form on:submit|preventDefault={subscribe} class="w-full space-y-4">
-			<input
-				type="email"
-				name="fields[email]"
-				placeholder="Enter your email"
-				bind:value={email}
-				class="input input-bordered sub-input w-full"
-			/>
-			<button
-				type="submit"
-				data-track="subscribe"
-				class="btn btn-neutral subscribe-btn w-full"
-				disabled={state === 'sending'}
-			>
-				{state === 'sending' ? 'Sending...' : 'Send Me the Free Guide'}
-			</button>
-		</form>
-		{#if state === 'error'}
-			<p>{note}</p>
-		{:else}
-			<p class="text-sm">
-				Signed in? The guide opens right here, no email needed. Otherwise it comes to your inbox.
-				Unsubscribe anytime.
-			</p>
-		{/if}
+		<p class="text-sm">
+			Guests get one confirmation email, and that click delivers the guide. Unsubscribe anytime.
+		</p>
 	{/if}
 </section>
+
+<style>
+	/* MailerLite renders its form inside #pn-ml. These rules dress
+	   it in the site's own subscribe colors: the same CSS variables
+	   the old custom box used, so light mode and dark mode both
+	   follow colors.css automatically. MailerLite's generated
+	   styles are stamped with its own container ID and !important
+	   flags, so these selectors carry an ID plus a doubled class
+	   and their own !important flags to outrank them. */
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer) {
+		width: 100% !important;
+		max-width: 100% !important;
+		margin: 0 !important;
+		display: block !important;
+		background: transparent !important;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer *) {
+		font-family: inherit !important;
+		letter-spacing: normal !important;
+		text-transform: none !important;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer .ml-form-embedWrapper) {
+		width: 100% !important;
+		max-width: 100% !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		display: block !important;
+		background: transparent !important;
+		background-image: none !important;
+		border: 0 !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-embedBody),
+	:global(#pn-ml.pn-ml-form .ml-form-successBody) {
+		padding: 0 !important;
+		margin: 0 !important;
+		background: transparent !important;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer h4),
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer p),
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer label),
+	:global(#pn-ml.pn-ml-form .ml-form-successContent) {
+		color: var(--text-color) !important;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer a) {
+		color: var(--hyperlink) !important;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer a:hover) {
+		color: var(--hyperlink-hover) !important;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-fieldRow),
+	:global(#pn-ml.pn-ml-form .ml-form-embedSubmit),
+	:global(#pn-ml.pn-ml-form .ml-form-horizontalRow) {
+		width: 100% !important;
+		margin: 0 0 1rem 0 !important;
+		float: none !important;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-embedSubmit) {
+		margin-bottom: 0 !important;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody input),
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody input[type='email']),
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody input[type='text']) {
+		background-color: var(--bg-color) !important;
+		color: var(--text-color) !important;
+		border: 1px solid var(--sub-input-border) !important;
+		border-radius: 0.5rem !important;
+		height: 3rem !important;
+		min-height: 3rem !important;
+		padding: 0.75rem 1rem !important;
+		width: 100% !important;
+		box-shadow: none !important;
+		outline: none !important;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody input:focus) {
+		border-color: var(--subscribe-btn-bg) !important;
+		box-shadow: 0 0 0 3px var(--sub-input-border) !important;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer input::placeholder) {
+		color: var(--search-placeholder) !important;
+		opacity: 1 !important;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody button),
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody input[type='submit']) {
+		background-color: var(--subscribe-btn-bg) !important;
+		background-image: none !important;
+		color: var(--subscribe-btn-text) !important;
+		border: 1px solid var(--subscribe-btn-outline) !important;
+		border-radius: 0.5rem !important;
+		min-height: 3rem !important;
+		padding: 0.75rem 1rem !important;
+		width: 100% !important;
+		font-weight: 600 !important;
+		box-shadow: none !important;
+		cursor: pointer;
+	}
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody button:hover),
+	:global(#pn-ml.pn-ml-form .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody input[type='submit']:hover) {
+		background-color: var(--subscribe-btn-hover-bg) !important;
+		color: var(--subscribe-btn-text-hover) !important;
+		border-color: var(--subscribe-btn-outline-hover) !important;
+	}
+	/* The reCAPTCHA box itself is served by Google in an iframe, so
+	   its white interior cannot be recolored from here. This only
+	   frames it: a site colored border, rounded clipped corners. */
+	:global(#pn-ml.pn-ml-form .g-recaptcha) {
+		border: 1px solid var(--sub-input-border) !important;
+		border-radius: 8px !important;
+		overflow: hidden !important;
+		line-height: 0 !important;
+		margin-bottom: 1rem !important;
+	}
+</style>
